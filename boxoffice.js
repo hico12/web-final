@@ -1,7 +1,7 @@
-/* 페이지: 박스오피스(boxoffice.html)   만든 사람: 이름(GitHub 아이디)
+/* 페이지: 박스오피스(boxoffice.html)   만든 사람: hico12
    맡은 기능: 필수 6 KOBIS 박스오피스 + TMDB 영화 포스터 매칭
    수업 밖 문법: 없음(있으면 그 줄 위에 // 출처: 주석)
-   생성형 AI 사용 기록: 없음 / 있으면 README.md의 생성형 AI 사용 내역에 */
+   생성형 AI 사용 기록: README.md의 생성형 AI 사용 내역에 기록 */
 
 // boxoffice.js : KOBIS 어제 박스오피스 불러오기(board.js의 기본형과 같은 짜임)
 async function loadBoxOffice() {
@@ -38,8 +38,48 @@ function renderBoxOffice(movies) {
   list.innerHTML = html;
   if (movies.length === 0) {
     setState(list, "empty", "어제 박스오피스 자료가 없습니다.");
+    return;
   }
-  // TODO 필수 6: TMDB 영화 포스터 매칭을 만들어 여기서 부르기(파일 끝의 4단계 주석)
+  // 필수 6: TMDB 영화 포스터 매칭 호출
+  matchPosters(movies);
+}
+
+// matchPosters : 박스오피스 영화 목록을 순회하며 TMDB 포스터를 찾아 채움
+async function matchPosters(movies) {
+  const posterBoxes = document.querySelectorAll("#boxoffice .bo-poster");
+  for (let i = 0; i < movies.length; i++) {
+    const m = movies[i];
+    const box = posterBoxes[i];
+    if (!box) {
+      continue;
+    }
+    try {
+      // 1. 찾기: 영화명으로 TMDB 검색
+      const data = await fetchJSON(tmdbUrl("search/movie", { query: m.movieNm }));
+      const results = data.results || [];
+      const kobisYear = m.openDt ? m.openDt.trim().slice(0, 4) : "";
+
+      // 2. 고르기 & 3. 확인: 개봉 연도가 같은 첫 번째 결과의 poster_path 찾기
+      let matchedPath = null;
+      for (const item of results) {
+        if (!item.poster_path) {
+          continue;
+        }
+        const tmdbYear = item.release_date ? item.release_date.slice(0, 4) : "";
+        if (!kobisYear || !tmdbYear || kobisYear === tmdbYear) {
+          matchedPath = item.poster_path;
+          break;
+        }
+      }
+
+      // 4. 넣기: 찾았으면 포스터 이미지로 교체, 못 찾으면 기존 대체 표지 유지
+      if (matchedPath) {
+        box.innerHTML = `<img class="poster" src="${posterUrl(matchedPath, "w342")}" alt="${escapeHTML(m.movieNm)} 포스터">`;
+      }
+    } catch (err) {
+      // 오류 발생 시 대체 표지를 그대로 둠
+    }
+  }
 }
 
 // formatNumber : 숫자(글자도 됨) ⇒ 천 단위 쉼표 글자(#2, #3과 같음)
@@ -61,13 +101,3 @@ function changeText(m) {
   }
   return "-";
 }
-
-/* TMDB 영화 포스터 매칭(필수 6, 여러분이 만듭니다): 영화마다 4단계
-   1. 찾기: 영화명으로 TMDB를 검색합니다. fetchJSON(tmdbUrl("search/movie", { query: m.movieNm }))
-   2. 고르기: 응답 data.results의 첫 결과에서 poster_path를 꺼냅니다.
-   3. 확인: 개봉 연도가 같은지 봅니다(m.openDt.slice(0, 4)와 release_date.slice(0, 4)). 다르면 다음 결과를 보거나 포기합니다.
-   4. 넣기: 찾으면 그 영화의 .bo-poster 안을 <img class="poster" src="posterUrl(poster_path, "w342")">로 바꾸고,
-      못 찾으면(0건, poster_path가 null, 오류) 대체 표지를 그대로 둡니다.
-   주의: 영화가 10편이라 TMDB 요청도 10번입니다. for...of 안에서 한 편씩 await해도 됩니다
-   (Promise.all로 한꺼번에 하는 방법은 수업 밖 문법이라 쓰면 출처 주석).
-   샘플 모드에서는 가상 영화라 포스터가 없어 모두 대체 표지로 남습니다(키를 넣으면 실제 포스터). */

@@ -1,7 +1,7 @@
-/* 페이지: 상세(detail.html)   만든 사람: 이름(GitHub 아이디)
+/* 페이지: 상세(detail.html)   만든 사람: hico12
    맡은 기능: 필수 4 상세(두 번째 호출, 목록에 없던 정보 2개)
    수업 밖 문법: 없음(있으면 그 줄 위에 // 출처: 주석)
-   생성형 AI 사용 기록: 없음 / 있으면 README.md의 생성형 AI 사용 내역에 */
+   생성형 AI 사용 기록: README.md의 생성형 AI 사용 내역에 기록 */
 
 // detail.js : 주소의 id로 영화 한 편 불러오기(두 번째 호출, board.js의 기본형과 같은 짜임)
 async function loadDetail() {
@@ -22,12 +22,23 @@ async function loadDetail() {
     if (movie.poster !== null) {
       poster = `<img class="poster" src="${posterUrl(movie.poster, "w342")}" alt="${escapeHTML(movie.title)} 포스터">`;
     }
+
+    // 필수 4: 목록에 없던 정보 2개 이상(장르, 상영시간) 추출
+    const genres = (data.genres && data.genres.length > 0)
+      ? data.genres.map(function (g) { return g.name; }).join(", ")
+      : "정보 없음";
+    const runtime = data.runtime ? data.runtime + "분" : "정보 없음";
+    const tagline = data.tagline ? `<p class="tagline">"${escapeHTML(data.tagline)}"</p>` : "";
+
     detail.innerHTML = `
       ${poster}
       <div class="info">
         <h1>${escapeHTML(movie.title)}</h1>
+        ${tagline}
+        <p class="meta">평점: ★ ${movie.rating} · 개봉일: ${escapeHTML(movie.date || "정보 없음")}</p>
+        <p class="extra">장르: ${escapeHTML(genres)} · 상영시간: ${escapeHTML(runtime)}</p>
+        <p class="overview">${escapeHTML(movie.overview || "줄거리 정보가 없습니다.")}</p>
       </div>`;
-    // TODO 필수 4: 목록에 없던 정보 2개 이상을 여기에(장르, 상영시간 등). 응답 data의 genres, runtime, tagline 등을 씁니다
   } catch (err) {
     setState(detail, "error", "영화 정보를 불러오지 못했습니다(" + err.message + ")");
   }
