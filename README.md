@@ -1,10 +1,10 @@
-# 사이트 이름
+# movie pick
 <!-- TODO README: 맨 위 제목(사이트 이름), 아래 목록과 표를 내 사이트에 맞게 채우기 -->
-- 한 줄 소개 : (무엇을, 누구에게)
-- 만든 사람 : 이름(GitHub 아이디)
-- 사이트 주소 : https://내아이디.github.io/web-final/
-- 저장소 주소 : https://github.com/내아이디/web-final
-- Velog 글 : https://velog.io/@내아이디/...
+- 한 줄 소개 : 영화를 친구들에게
+- 만든 사람 : 이규민(hico12)
+- 사이트 주소 : https://hico12.github.io/web-final/
+- 저장소 주소 : https://github.com/hico12/web-final
+- Velog 글 : https://velog.io/@hico12/...
 - 키 관리 : 키는 keys.js에 적어 저장소에 함께 올립니다(공개). 브라우저가 부르는 키는 어떻게 해도 배포 사이트에서 보이므로 무료 교육용 키만 씁니다.
 
 ## 페이지
