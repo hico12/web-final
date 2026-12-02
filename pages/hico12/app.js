@@ -1,8 +1,4 @@
 
-/* 페이지: 영화 랜덤 추천
-   맡은 기능: 랜덤 영화 추천
-   사용 API: TMDB, OMDb
-*/
 
 async function loadPlusOne() {
   const result = document.getElementById("result");
@@ -16,7 +12,7 @@ async function loadPlusOne() {
   setState(result, "loading", "영화를 찾는 중입니다.");
 
   try {
-    // TMDB에서 인기 영화 목록 가져오기
+
     const tmdbKey = getKey("TMDB_KEY");
 
     if (tmdbKey === "") {
@@ -34,12 +30,12 @@ async function loadPlusOne() {
       return;
     }
 
-    // 영화 한 편 무작위 선택
+  
     const movie = data.results[
       Math.floor(Math.random() * data.results.length)
     ];
 
-    // OMDb API로 추가 정보 검색
+
     const searchUrl =
       "https://www.omdbapi.com/?apikey=" +
       encodeURIComponent(key) +
