@@ -44,7 +44,7 @@
 
 | 보낸 사람 아이디 | 페이지 이름 | PR 링크 |
 |---|---|---|
-| | | |
+| imzero281 | 옷씨 | https://github.com/jungshyeok/web-final/pull/3 |
 
 ## 첫 사용자 의견과 고친 것
 - 받은 의견 3줄 :
