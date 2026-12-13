@@ -1,6 +1,5 @@
-# 사이트 이름
-<!-- TODO README: 맨 위 제목(사이트 이름), 아래 목록과 표를 내 사이트에 맞게 채우기 -->
-- 한 줄 소개 : (나의 인생영화를 당신에게 소개합니다.)
+# 시네필의 영화 한 편
+- 한 줄 소개 : 나의 인생영화를 당신에게 소개합니다.
 - 만든 사람 : 정수혁(GitHub jungshyeok)
 - 사이트 주소 : https://jungshyeok.github.io/web-final/
 - 저장소 주소 : https://github.com/jungshyeok/web-final
@@ -39,7 +38,7 @@
 
 | 받아 간 사람 아이디 | PR 링크 |
 |---|---|
-| | |
+| hico12 | https://github.com/hico12/web-final/pull/1 |
 
 받은 PR(인바운드: 내 사이트 메뉴에 단 동료 페이지)
 
